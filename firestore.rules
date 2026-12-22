@@ -1,0 +1,151 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    // Posting in public needs a confirmed address, to slow down spam.
+    function verified() { return signedIn() && request.auth.token.email_verified == true; }
+    // Set with the Admin SDK: setCustomUserClaims(uid, {moderator: true}).
+    function moderator() { return signedIn() && request.auth.token.get('moderator', false) == true; }
+
+    function data() { return request.resource.data; }
+    function text(value, max) { return value is string && value.size() > 0 && value.size() <= max; }
+    // Money is stored in thousandths.
+    function money(value) { return value is int && value >= 0 && value <= 1000000000000000; }
+    function id(value) { return value == null || text(value, 64); }
+
+    // Private records. Only their owner, never a moderator.
+    match /users/{uid} {
+      allow read, delete: if isMe(uid);
+      allow create, update: if isMe(uid)
+        && data().keys().hasOnly(['name', 'currency', 'zakat', 'updatedAt'])
+        && data().get('name', '') is string && data().get('name', '').size() <= 30
+        && data().get('currency', '') is string && data().get('currency', '').size() <= 3
+        && data().get('zakat', {}) is map;
+
+      match /entries/{entry} {
+        allow read, delete: if isMe(uid);
+        allow create, update: if isMe(uid)
+          && data().keys().hasOnly(['kind', 'amount', 'category', 'note', 'date', 'purity', 'goalId', 'gamiyaId'])
+          && data().kind in ['income', 'expense', 'setAside', 'release']
+          && money(data().amount) && data().amount > 0
+          && text(data().category, 20)
+          && data().note is string && data().note.size() <= 80
+          && data().date is timestamp
+          && data().purity in ['clean', 'toPurify', 'purified']
+          && id(data().goalId) && id(data().gamiyaId);
+      }
+
+      match /budgets/{category} {
+        allow read, delete: if isMe(uid);
+        allow create, update: if isMe(uid)
+          && data().keys().hasOnly(['limit'])
+          && money(data().limit) && data().limit > 0;
+      }
+
+      match /goals/{goal} {
+        allow read, delete: if isMe(uid);
+        allow create, update: if isMe(uid)
+          && data().keys().hasOnly(['name', 'target', 'deadline'])
+          && text(data().name, 40)
+          && money(data().target) && data().target > 0
+          && (data().deadline == null || data().deadline is timestamp);
+      }
+
+      match /gamiyat/{gamiya} {
+        allow read, delete: if isMe(uid);
+        allow create, update: if isMe(uid)
+          && data().keys().hasOnly(['name', 'share', 'members', 'myTurn', 'startDate'])
+          && text(data().name, 40)
+          && money(data().share) && data().share > 0
+          && data().members is int && data().members >= 2 && data().members <= 60
+          && data().myTurn is int && data().myTurn >= 1 && data().myTurn <= data().members
+          && data().startDate is timestamp;
+      }
+
+      match /holdings/{holding} {
+        allow read, delete: if isMe(uid);
+        allow create, update: if isMe(uid)
+          && data().keys().hasOnly(['kind', 'name', 'grams', 'karat', 'cost', 'worth'])
+          && data().kind in ['gold', 'silver', 'shares', 'sukuk', 'realEstate', 'other']
+          && text(data().name, 40)
+          && (data().grams == null || (data().grams is number && data().grams > 0))
+          && (data().karat == null || data().karat in [24, 21, 18])
+          && money(data().cost) && money(data().worth);
+      }
+    }
+
+    // The community. Everyone signed in can read it.
+    match /posts/{post} {
+      function likePath() {
+        return /databases/$(database)/documents/posts/$(post)/likes/$(request.auth.uid);
+      }
+      // One like at a time, and only together with the matching like document.
+      function countsMyLike() {
+        return data().diff(resource.data).affectedKeys().hasOnly(['likes'])
+          && ((data().likes == resource.data.likes + 1 && !exists(likePath()) && existsAfter(likePath()))
+            || (data().likes == resource.data.likes - 1 && exists(likePath()) && !existsAfter(likePath())));
+      }
+      function mayRemove() { return isMe(resource.data.uid) || moderator(); }
+
+      allow read: if signedIn();
+      allow create: if verified()
+        && data().keys().hasOnly(['uid', 'author', 'body', 'topic', 'likes', 'createdAt'])
+        && data().uid == request.auth.uid
+        && text(data().author, 30)
+        && text(data().body, 500)
+        && data().topic in ['tip', 'question', 'success']
+        && data().likes == 0
+        && data().createdAt == request.time;
+      allow update: if signedIn() && countsMyLike();
+      allow delete: if mayRemove();
+
+      function ownsPost() {
+        let parent = get(/databases/$(database)/documents/posts/$(post)).data;
+        return parent.uid == request.auth.uid;
+      }
+
+      match /likes/{uid} {
+        allow read: if signedIn();
+        // The count has to move in the same write.
+        allow create: if isMe(uid)
+          && data().keys().hasOnly(['uid']) && data().uid == uid
+          && getAfter(/databases/$(database)/documents/posts/$(post)).data.likes
+            == get(/databases/$(database)/documents/posts/$(post)).data.likes + 1;
+        allow delete: if moderator() || (signedIn() && ownsPost()) || (isMe(uid)
+          && getAfter(/databases/$(database)/documents/posts/$(post)).data.likes
+            == get(/databases/$(database)/documents/posts/$(post)).data.likes - 1);
+      }
+
+      match /comments/{comment} {
+        allow read: if signedIn();
+        allow create: if verified()
+          && exists(/databases/$(database)/documents/posts/$(post))
+          && data().keys().hasOnly(['uid', 'author', 'body', 'createdAt'])
+          && data().uid == request.auth.uid
+          && text(data().author, 30)
+          && text(data().body, 300)
+          && data().createdAt == request.time;
+        allow delete: if signedIn() && (resource.data.uid == request.auth.uid || moderator() || ownsPost());
+      }
+    }
+
+    // Finding your own comments and likes when deleting an account.
+    match /{path=**}/comments/{comment} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+    match /{path=**}/likes/{like} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    match /reports/{report} {
+      allow create: if signedIn()
+        && data().keys().hasOnly(['uid', 'postId', 'createdAt'])
+        && data().uid == request.auth.uid
+        && report == data().postId + '_' + request.auth.uid
+        && data().createdAt == request.time;
+      allow read, delete: if moderator();
+    }
+  }
+}

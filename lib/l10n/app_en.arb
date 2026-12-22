@@ -1,0 +1,623 @@
+{
+  "@@locale": "en",
+  "appName": "Sultan",
+  "navHome": "Home",
+  "navEntries": "Entries",
+  "navPlan": "Plan",
+  "navZakat": "Zakat",
+  "navMore": "More",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "undo": "Undo",
+  "edit": "Edit",
+  "amount": "Amount",
+  "invalidAmount": "Enter an amount above zero",
+  "invalidNumber": "Enter a valid number",
+  "nameField": "Name",
+  "nameRequired": "Enter a name",
+  "loadFailed": "Your data could not be opened. Close the app and open it again.",
+  "hello": "Hello {name}",
+  "@hello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "safeToday": "You can spend today",
+  "overToday": "Over today's limit by",
+  "monthShort": "This month is short by",
+  "noIncomeYet": "Add this month's income to see what you can spend each day.",
+  "addIncome": "Add income",
+  "daysLeftInMonth": "{count, plural, one{Last day of the month} other{{count} days left in the month}}",
+  "@daysLeftInMonth": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spentTodayLine": "{amount} spent today",
+  "@spentTodayLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "friezeWithin": "Within limit",
+  "friezeOver": "Over limit",
+  "friezeAhead": "Still ahead",
+  "friezeDay": "Day {day}: {amount}",
+  "@friezeDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "income": "Income",
+  "expense": "Expense",
+  "spending": "Spending",
+  "setAside": "Set aside",
+  "comingUp": "Needs attention",
+  "recentEntries": "Latest entries",
+  "seeAll": "See all",
+  "noEntries": "No entries yet",
+  "noEntriesHint": "Record your first expense or income. It takes a few seconds.",
+  "noMatches": "No entries match your search",
+  "addEntry": "Add entry",
+  "editEntry": "Edit entry",
+  "entrySaved": "Entry saved",
+  "entryDeleted": "Entry deleted",
+  "note": "Note (optional)",
+  "date": "Date",
+  "category": "Category",
+  "doubtfulIncome": "From a doubtful source",
+  "doubtfulHint": "Such as interest. Sultan keeps it aside until you give it away.",
+  "search": "Search notes and categories",
+  "filterAll": "All",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "budgetOver": "{category} is over budget by {amount}",
+  "@budgetOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetNear": "{category}: {amount} left in the budget",
+  "@budgetNear": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "gamiyaDue": "{name}: pay {amount}",
+  "@gamiyaDue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gamiyaCollect": "{name}: collect {amount}",
+  "@gamiyaCollect": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "purifyTitle": "Give away {amount} of doubtful income",
+  "@purifyTitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "purifyBody": "This marks the income as purified and records {amount} under charity.",
+  "@purifyBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "purifyAction": "I gave it away",
+  "purifyNote": "Purifying doubtful income",
+  "purifyDone": "Recorded as given away",
+  "zakatSoon": "{count, plural, =0{Zakat is due today} one{Zakat is due tomorrow} other{Zakat is due in {count} days}}",
+  "@zakatSoon": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "budgets": "Budgets",
+  "goals": "Goals",
+  "gamiyat": "Gam'iyas",
+  "budgetsHint": "Tap a category to set its monthly limit.",
+  "noLimit": "No limit",
+  "budgetFor": "Monthly limit for {category}",
+  "@budgetFor": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetZeroHint": "Enter 0 to remove the limit",
+  "ofAmount": "{part} of {whole}",
+  "@ofAmount": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "whole": {
+        "type": "String"
+      }
+    }
+  },
+  "leftAmount": "{amount} left",
+  "@leftAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "overAmount": "{amount} over",
+  "@overAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "newGoal": "New goal",
+  "noGoals": "What are you saving for?",
+  "noGoalsHint": "A wedding, a car, Umrah. Set the amount and Sultan works out the monthly share.",
+  "goalTarget": "Target amount",
+  "goalDeadline": "Target date (optional)",
+  "goalPerMonth": "{amount} a month to arrive on time",
+  "@goalPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReached": "Goal reached",
+  "deposit": "Add money",
+  "withdraw": "Take out",
+  "withdrawTooMuch": "You only have {amount} in this goal",
+  "@withdrawTooMuch": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteGoalBody": "Its deposits are deleted too, and the money counts as available again.",
+  "deleteGamiyaBody": "All its recorded payments are deleted too.",
+  "newGamiya": "New gam'iya",
+  "noGamiyat": "Track your gam'iya",
+  "noGamiyatHint": "Add your share, the number of members and your turn. Sultan reminds you when to pay and when to collect.",
+  "share": "Monthly share",
+  "members": "Members",
+  "myTurn": "My turn",
+  "startDate": "First payment",
+  "turnRange": "Between 1 and the number of members",
+  "membersRange": "Between 2 and 60",
+  "pot": "You collect",
+  "potOn": "{amount} on {date}",
+  "@potOn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "paidRounds": "{paid} of {total} paid",
+  "@paidRounds": {
+    "placeholders": {
+      "paid": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "nextPayment": "Next payment {date}",
+  "@nextPayment": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "overduePayment": "Payment was due {date}",
+  "@overduePayment": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "payShare": "Record payment",
+  "collectPot": "Record payout",
+  "collected": "Collected",
+  "finished": "Finished",
+  "savedToGoal": "Added to {name}",
+  "@savedToGoal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatDue": "Zakat due",
+  "zakatDueOn": "Due {date}",
+  "@zakatDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "belowNisab": "Below nisab, no zakat due",
+  "belowNisabBy": "{amount} short of the nisab",
+  "@belowNisabBy": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatableWealth": "Zakatable wealth",
+  "nisab": "Nisab",
+  "nisabGold": "85 g gold",
+  "nisabSilver": "595 g silver",
+  "nisabBasis": "Nisab measured by",
+  "hawl": "Lunar year (hawl)",
+  "hawlStart": "When did your wealth first reach the nisab?",
+  "hawlPick": "Choose the date",
+  "hawlLeft": "{count, plural, =0{Your lunar year is complete today} one{1 day left in your lunar year} other{{count} days left in your lunar year}}",
+  "@hawlLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yourWealth": "What you own",
+  "cash": "Cash and bank balance",
+  "goldKarat": "Gold {karat}k",
+  "@goldKarat": {
+    "placeholders": {
+      "karat": {
+        "type": "int"
+      }
+    }
+  },
+  "silver": "Silver",
+  "grams": "g",
+  "tradeGoods": "Goods for sale",
+  "owedToMe": "Money owed to you",
+  "owedHint": "Only what you expect to get back",
+  "debtsDue": "Debts due now",
+  "fillFromRecords": "Fill from my records",
+  "filledFromRecords": "Cash, gold and gam'iya money filled from your records",
+  "metalPrices": "Metal prices",
+  "goldPrice24": "Gold 24k, per gram",
+  "silverPrice": "Silver, per gram",
+  "updatePrices": "Update prices",
+  "pricesUpdated": "Updated {date}",
+  "@pricesUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pricesManual": "Entered by you",
+  "pricesFailed": "Could not get prices. Check your connection, or type them in.",
+  "pricesNeeded": "Add metal prices to work out the nisab",
+  "pricesNote": "World spot price, without local markup or workmanship.",
+  "recordZakat": "Record as paid",
+  "zakatRecorded": "Zakat recorded under charity",
+  "zakatNote": "Zakat",
+  "zakatDisclaimer": "Schools of law differ on worn jewellery, on deducting debts, and on gold or silver nisab. Ask a scholar you trust about your case.",
+  "reports": "Reports",
+  "reportsHint": "Where your money went, month by month",
+  "whereItWent": "Where it went",
+  "sixMonths": "Last six months",
+  "noSpending": "No spending recorded this month",
+  "kept": "Left over",
+  "learn": "Halal guide",
+  "learnHint": "What to avoid, and ways to earn",
+  "learnMoney": "Where to put it",
+  "learnEarn": "Ways to earn",
+  "verdictOk": "Permitted",
+  "verdictConditions": "With conditions",
+  "verdictDisputed": "Scholars differ",
+  "verdictAvoid": "Avoid",
+  "learnDisclaimer": "A general introduction, not a fatwa or investment advice.",
+  "source": "Source: {name}",
+  "@source": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settings": "Settings",
+  "language": "Language",
+  "theme": "Appearance",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "currency": "Currency",
+  "currencyNote": "Changes the symbol only. Amounts are not converted.",
+  "exportCsv": "Export to CSV",
+  "exportHint": "All your entries, for Excel or Google Sheets",
+  "exportFailed": "The file could not be shared",
+  "eraseAll": "Erase all data",
+  "eraseBody": "Every entry, budget, goal and gam'iya on this device is deleted. This cannot be undone.",
+  "erase": "Erase",
+  "privacyNote": "Without an account, your data stays on this device.",
+  "account": "Account",
+  "accountHint": "Sign in to back up your data and use it on any device",
+  "signIn": "Sign in",
+  "signUp": "Create account",
+  "signOut": "Sign out",
+  "email": "Email",
+  "password": "Password",
+  "passwordRule": "At least 8 characters",
+  "invalidEmail": "Enter a valid email",
+  "haveAccount": "I already have an account",
+  "needAccount": "I need an account",
+  "continueGoogle": "Continue with Google",
+  "forgot": "Forgot your password?",
+  "resetSent": "If {email} has an account, a reset link is on its way.",
+  "@resetSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "authWrong": "Wrong email or password",
+  "authInUse": "This email already has an account. Sign in instead.",
+  "authWeak": "Choose a stronger password",
+  "authOffline": "No connection. Check your internet and try again.",
+  "authMany": "Too many attempts. Wait a few minutes and try again.",
+  "authFailed": "That did not work. Try again.",
+  "syncedAs": "Backed up to {email}",
+  "@syncedAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "demoNotUploaded": "The sample data will not be added to your account.",
+  "guestUploaded": "What you have recorded so far is added to your account.",
+  "unsyncedTitle": "Some changes are not backed up yet",
+  "unsyncedBody": "You are offline. If you sign out now, those changes are lost.",
+  "signOutAnyway": "Sign out anyway",
+  "deleteAccount": "Delete account",
+  "deleteAccountBody": "Your records, posts and comments are deleted for good.",
+  "accountDeleted": "Account deleted",
+  "syncFailed": "A change could not be backed up and was undone",
+  "cloudOff": "Not available in this version",
+  "cloudOffHint": "This copy of the app was built without Firebase keys. Everything else works on your device.",
+  "signInFirst": "Sign in first",
+  "verifyFirst": "Confirm your email to post",
+  "verifyHint": "Open the link we sent to {email}, then come back here.",
+  "@verifyHint": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyDone": "I confirmed it",
+  "verifyResend": "Send again",
+  "verifySent": "Link sent",
+  "verifyNotYet": "Not confirmed yet",
+  "community": "Community",
+  "communityHint": "Tips and questions from people saving like you",
+  "topicTip": "Tip",
+  "topicQuestion": "Question",
+  "topicSuccess": "Success",
+  "noPosts": "No posts here yet",
+  "noPostsHint": "Ask a question or share what worked for you.",
+  "newPost": "New post",
+  "postHint": "What would help someone else?",
+  "publish": "Publish",
+  "postEmpty": "Write something first",
+  "comments": "Comments",
+  "addComment": "Write a comment",
+  "send": "Send",
+  "noComments": "No comments yet",
+  "likeAction": "Like",
+  "report": "Report",
+  "reported": "Thanks. The post is hidden and will be reviewed.",
+  "hidePerson": "Hide {name}'s posts",
+  "@hidePerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personHidden": "You will not see posts from {name}",
+  "@personHidden": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deletePostTitle": "Delete this post?",
+  "deletePostBody": "Its comments and likes are deleted too.",
+  "anonymous": "Someone",
+  "moreActions": "More options",
+  "minutesAgo": "{count} min ago",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{count} h ago",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "justNow": "Just now",
+  "advisor": "Sultan's advisor",
+  "advisorHint": "Ask about saving, budgeting and halal choices",
+  "advisorShare": "Share this month's totals",
+  "advisorShareHint": "Only totals by category are sent to Google's Gemini, never your notes or name.",
+  "advisorAsk": "Ask a question",
+  "advisorError": "No answer arrived. Try again.",
+  "advisorNote": "AI can be wrong. Check rulings with a scholar and big decisions with a professional.",
+  "advisorQ1": "Where can I cut spending this month?",
+  "advisorQ2": "How do I build an emergency fund?",
+  "advisorQ3": "What should I do with a gam'iya payout?",
+  "investments": "Gold and investments",
+  "investmentsHint": "What you own and what it is worth today",
+  "totalWorth": "Worth today",
+  "paidFor": "Paid {amount}",
+  "@paidFor": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "gain": "Up {amount} ({percent}%)",
+  "@gain": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "loss": "Down {amount} ({percent}%)",
+  "@loss": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "newHolding": "Add investment",
+  "editHolding": "Edit investment",
+  "noHoldings": "Nothing here yet",
+  "noHoldingsHint": "Add your gold, shares or sukuk. Gold follows the live price.",
+  "kindGold": "Gold",
+  "kindSilver": "Silver",
+  "kindShares": "Shares",
+  "kindSukuk": "Sukuk",
+  "kindRealEstate": "Property",
+  "kindOther": "Other",
+  "weight": "Weight",
+  "karatLabel": "Karat {karat}",
+  "@karatLabel": {
+    "placeholders": {
+      "karat": {
+        "type": "int"
+      }
+    }
+  },
+  "costPaid": "What you paid",
+  "worthNow": "Worth now",
+  "priceMissing": "Update prices to see its value",
+  "city": "City for prayer times",
+  "fajr": "Fajr",
+  "dhuhr": "Dhuhr",
+  "asr": "Asr",
+  "maghrib": "Maghrib",
+  "isha": "Isha",
+  "nextPrayer": "{prayer} {time}",
+  "@nextPrayer": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "addExpense": "Add expense",
+  "tools": "Tools",
+  "goalOutOf": "of {amount}",
+  "@goalOutOf": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeTitle": "Be the sultan of your money",
+  "welcomeBody": "Know what you can spend today, pay your gam'iya on time, and work out your zakat.",
+  "yourName": "What should we call you?",
+  "start": "Start",
+  "startDemo": "Look around with sample data",
+  "catFood": "Food",
+  "catHome": "Home",
+  "catTransport": "Transport",
+  "catBills": "Bills",
+  "catHealth": "Health",
+  "catEducation": "Education",
+  "catFamily": "Family",
+  "catShopping": "Shopping",
+  "catOutings": "Outings",
+  "catCharity": "Charity",
+  "catOther": "Other",
+  "catSalary": "Salary",
+  "catFreelance": "Freelance",
+  "catBusiness": "Business",
+  "catGift": "Gift",
+  "catGoal": "Savings goal",
+  "catGamiya": "Gam'iya"
+}
