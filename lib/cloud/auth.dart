@@ -130,6 +130,9 @@ class AuthService {
     _ref.read(zakatAssetsProvider.notifier).change(const ZakatAssets());
     final settings = _ref.read(settingsProvider);
     _ref.read(settingsProvider.notifier).change(settings.copyWith(name: ''));
+    // On the web the cache is only in memory, and the plugin keeps handing out
+    // the closed instance: the next sign-in would find nothing.
+    if (kIsWeb) return;
     try {
       final db = _ref.read(firestoreProvider);
       await db.terminate();
