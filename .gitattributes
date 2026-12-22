@@ -1,0 +1,9 @@
+* text=auto
+
+# The app is Dart. Keep platform scaffolding and generated or bundled files
+# out of GitHub's language statistics.
+android/** linguist-vendored
+ios/** linguist-vendored
+web/** linguist-vendored
+lib/data/database.g.dart linguist-generated
+lib/l10n/app_localizations*.dart linguist-generated
