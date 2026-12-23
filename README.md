@@ -2,7 +2,7 @@
 
 ![Dart](https://img.shields.io/badge/Dart-3.14-00B4AB?logo=dart&logoColor=white)
 ![Flutter](https://img.shields.io/badge/Flutter-3.50-00B4AB?logo=flutter&logoColor=white)
-![CI](https://github.com/CultLeaderZiad/SULTAN-App/actions/workflows/ci.yml/badge.svg?branch=main)
+![CI](https://github.com/CultLeaderZiad/Sultan/actions/workflows/ci.yml/badge.svg?branch=main)
 
 An Arabic-first money app for young Muslims, written entirely in Dart with Flutter and Firebase.
 It answers one question every day: how much can I still spend?
