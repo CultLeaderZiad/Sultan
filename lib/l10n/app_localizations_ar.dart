@@ -706,11 +706,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get syncFailed => 'فيه تعديل ما اتحفظش واترجع زي ما كان';
 
   @override
-  String get cloudOff => 'مش متاح في النسخة دي';
+  String get cloudOff => 'الجزء ده لسه متفعّلش';
 
   @override
   String get cloudOffHint =>
-      'النسخة دي معمولة من غير مفاتيح Firebase. باقي التطبيق شغال على جهازك.';
+      'محتاج حساب سلطان، وهيشتغل أول ما الحسابات تتفتح. باقي التطبيق شغال على جهازك عادي.';
 
   @override
   String get signInFirst => 'سجّل دخولك الأول';
@@ -1028,4 +1028,141 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get catGamiya => 'جمعية';
+
+  @override
+  String get options => 'خيارات';
+
+  @override
+  String yourTurn(int turn) {
+    return 'دورك رقم $turn';
+  }
+
+  @override
+  String get repeatEntry => 'كرّر حاجة سجّلتها';
+
+  @override
+  String get goalIdeas => 'مواسم جاية';
+
+  @override
+  String get seasonRamadan => 'رمضان';
+
+  @override
+  String get seasonFitr => 'عيد الفطر';
+
+  @override
+  String get seasonAdha => 'أضحية العيد';
+
+  @override
+  String get addToWealth => 'عندك حاجة من دول؟';
+
+  @override
+  String get whatIf => 'لو اشتريت حاجة؟';
+
+  @override
+  String get whatIfPrice => 'سعرها كام؟';
+
+  @override
+  String get whatIfLeft => 'هيفضل لك النهارده';
+
+  @override
+  String get whatIfOver => 'هتعدّي حد النهارده بـ';
+
+  @override
+  String get whatIfStart => 'اكتب السعر وشوف هيأثر على يومك وشهرك إزاي.';
+
+  @override
+  String get whatIfFits => 'في حدود النهارده. باقي الشهر زي ما هو.';
+
+  @override
+  String whatIfDaily(String after, String before) {
+    return 'من بكرة هيبقى لك $after في اليوم بدل $before.';
+  }
+
+  @override
+  String whatIfLastDay(String amount) {
+    return 'هيفضل لك $amount في آخر يوم في الشهر.';
+  }
+
+  @override
+  String whatIfShort(String amount) {
+    return 'فلوس الشهر مش هتكفي. هتنقص $amount.';
+  }
+
+  @override
+  String whatIfGoal(String goal, int after, int before) {
+    return 'لو حطيتها في «$goal» هتوصل $after% بدل $before%.';
+  }
+
+  @override
+  String get whatIfRecord => 'اشتريتها، سجّلها';
+
+  @override
+  String get sadaqah => 'الصدقة';
+
+  @override
+  String get sadaqahHint => 'اللي طلّعته، ليك إنت بس';
+
+  @override
+  String get sadaqahMonth => 'صدقتك الشهر ده';
+
+  @override
+  String sadaqahYear(String amount) {
+    return 'آخر 12 شهر: $amount';
+  }
+
+  @override
+  String get sadaqahAdd => 'سجّل صدقة';
+
+  @override
+  String get sadaqahMonths => 'آخر 12 شهر';
+
+  @override
+  String get sadaqahNote =>
+      'الزكاة وتطهير الدخل مش محسوبين هنا، لأنهم مش صدقة تطوّع.';
+
+  @override
+  String get sadaqahEmpty => 'لسه مفيش صدقات مسجّلة';
+
+  @override
+  String get recap => 'حصاد الشهر';
+
+  @override
+  String get recapHint => 'صورة تشاركها من غير أي مبالغ';
+
+  @override
+  String recapDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'من $count يوم في الحدود',
+      few: 'من $count أيام في الحدود',
+      two: 'من يومين في الحدود',
+      one: 'من يوم واحد في الحدود',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recapSaved => 'ادخار من الدخل';
+
+  @override
+  String recapTop(String category) {
+    return 'أكتر صرف: $category';
+  }
+
+  @override
+  String get recapGoal => 'أقرب هدف وصل';
+
+  @override
+  String get recapPrivate =>
+      'الصورة فيها نسب وأيام بس. مفيش مبالغ ولا أسماء أهداف ولا صدقات.';
+
+  @override
+  String get recapNeedsIncome => 'سجّل دخل الشهر ده الأول عشان نحسب حصاده.';
+
+  @override
+  String get recapShare => 'مشاركة';
+
+  @override
+  String get shareFailed => 'تعذّرت المشاركة. جرّب تاني.';
 }

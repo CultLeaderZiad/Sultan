@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -52,6 +53,15 @@ Money monthlyShare(Money remaining, DateTime now, DateTime deadline) {
   return remaining.dividedBy(months < 1 ? 1 : months);
 }
 
+/// The next time this Hijri day comes round, strictly after [today].
+DateTime nextHijri(DateTime today, int month, int day) {
+  final year = HijriDate.fromGregorian(today).year;
+  final date = HijriDate(year, month, day).toGregorian();
+  return date.isAfter(today)
+      ? date
+      : HijriDate(year + 1, month, day).toGregorian();
+}
+
 class _GoalCard extends ConsumerWidget {
   const _GoalCard(this.goal);
   final Goal goal;
@@ -83,11 +93,8 @@ class _GoalCard extends ConsumerWidget {
                   Expanded(
                     child: Text(goal.name, style: context.text.titleMedium),
                   ),
-                  IconButton(
-                    tooltip: l.delete,
-                    color: context.glaze.muted,
-                    icon: const Icon(Icons.delete_outline),
-                    onPressed: () async {
+                  DeleteMenu(
+                    onDelete: () async {
                       final ok = await confirm(
                         context,
                         title: '${l.delete}: ${goal.name}',
@@ -107,7 +114,7 @@ class _GoalCard extends ConsumerWidget {
                   children: [
                     Row(
                       children: [
-                        KhatamProgress(saved.ratioOf(goal.target), size: 84),
+                        KhatamProgress(saved.ratioOf(goal.target), size: 104),
                         const SizedBox(width: 16),
                         Expanded(
                           child: Column(
@@ -154,6 +161,7 @@ class _GoalCard extends ConsumerWidget {
                       runSpacing: 8,
                       children: [
                         FilledButton.tonal(
+                          style: quietButton(context),
                           onPressed: () => move(EntryKind.setAside),
                           child: Text(l.deposit),
                         ),
@@ -203,19 +211,27 @@ class _MoveFormState extends ConsumerState<_MoveForm> {
   Future<void> _save() async {
     if (_saving || !_form.currentState!.validate()) return;
     _saving = true;
+    final amount = Money.tryParse(_amount.text)!;
     await ref
         .read(storeProvider)
         .putEntry(
           newEntry(
             kind: widget.kind,
-            amount: Money.tryParse(_amount.text)!,
+            amount: amount,
             category: Category.goal,
             date: DateTime.now(),
             note: widget.goal.name,
             goalId: widget.goal.id,
           ),
         );
-    if (mounted) Navigator.pop(context);
+    if (!mounted) return;
+    HapticFeedback.mediumImpact();
+    final reached =
+        widget.kind == EntryKind.setAside &&
+        widget.saved < widget.goal.target &&
+        widget.saved + amount >= widget.goal.target;
+    if (reached) notify(context, context.l10n.goalReached);
+    Navigator.pop(context);
   }
 
   @override
@@ -287,11 +303,36 @@ class _GoalFormState extends ConsumerState<_GoalForm> {
     final l = context.l10n;
     final f = ref.watch(formatProvider);
     final today = dateOnly(DateTime.now());
+    final seasons = [
+      (l.seasonRamadan, nextHijri(today, 9, 1)),
+      (l.seasonFitr, nextHijri(today, 10, 1)),
+      (l.seasonAdha, nextHijri(today, 12, 10)),
+    ]..sort((a, b) => a.$2.compareTo(b.$2));
     return Form(
       key: _form,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          Text(l.goalIdeas, style: context.text.titleSmall),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final (name, date) in seasons)
+                ActionChip(
+                  avatar: Icon(
+                    Icons.nightlight_outlined,
+                    color: context.glaze.turquoiseInk,
+                  ),
+                  label: Text(name),
+                  onPressed: () => setState(() {
+                    _name.text = name;
+                    _deadline = date;
+                  }),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
           TextFormField(
             controller: _name,
             autofocus: true,

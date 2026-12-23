@@ -435,8 +435,8 @@
   "deleteAccountBody": "Your records, posts and comments are deleted for good.",
   "accountDeleted": "Account deleted",
   "syncFailed": "A change could not be backed up and was undone",
-  "cloudOff": "Not available in this version",
-  "cloudOffHint": "This copy of the app was built without Firebase keys. Everything else works on your device.",
+  "cloudOff": "Not switched on yet",
+  "cloudOffHint": "This part needs a Sultan account and will work once accounts open. Everything else runs on your device.",
   "signInFirst": "Sign in first",
   "verifyFirst": "Confirm your email to post",
   "verifyHint": "Open the link we sent to {email}, then come back here.",
@@ -619,5 +619,107 @@
   "catBusiness": "Business",
   "catGift": "Gift",
   "catGoal": "Savings goal",
-  "catGamiya": "Gam'iya"
+  "catGamiya": "Gam'iya",
+  "options": "Options",
+  "yourTurn": "Your turn: no. {turn}",
+  "@yourTurn": {
+    "placeholders": {
+      "turn": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatEntry": "Repeat a recent one",
+  "goalIdeas": "Coming seasons",
+  "seasonRamadan": "Ramadan",
+  "seasonFitr": "Eid al-Fitr",
+  "seasonAdha": "Eid al-Adha sacrifice",
+  "addToWealth": "Do you own any of these?",
+  "whatIf": "What if I buy something?",
+  "whatIfPrice": "What does it cost?",
+  "whatIfLeft": "Left for today",
+  "whatIfOver": "Over today's limit by",
+  "whatIfStart": "Enter a price to see what it does to your day and month.",
+  "whatIfFits": "It fits today. The rest of the month stays the same.",
+  "whatIfDaily": "From tomorrow you would have {after} a day instead of {before}.",
+  "@whatIfDaily": {
+    "placeholders": {
+      "after": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "whatIfLastDay": "You would have {amount} left on the last day of the month.",
+  "@whatIfLastDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "whatIfShort": "This month's money won't cover it. You would be {amount} short.",
+  "@whatIfShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "whatIfGoal": "Put it in “{goal}” and you reach {after}% instead of {before}%.",
+  "@whatIfGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      },
+      "after": {
+        "type": "int"
+      },
+      "before": {
+        "type": "int"
+      }
+    }
+  },
+  "whatIfRecord": "I bought it, record it",
+  "sadaqah": "Sadaqah",
+  "sadaqahHint": "What you gave, for your eyes only",
+  "sadaqahMonth": "Given this month",
+  "sadaqahYear": "Last 12 months: {amount}",
+  "@sadaqahYear": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sadaqahAdd": "Record sadaqah",
+  "sadaqahMonths": "Last 12 months",
+  "sadaqahNote": "Zakat and purified income are not counted here, because they are not voluntary.",
+  "sadaqahEmpty": "No sadaqah recorded yet",
+  "recap": "Month recap",
+  "recapHint": "A picture to share, with no amounts",
+  "recapDays": "{count, plural, one{of 1 day within limit} other{of {count} days within limit}}",
+  "@recapDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recapSaved": "Income set aside",
+  "recapTop": "Top spending: {category}",
+  "@recapTop": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "recapGoal": "Closest goal is at",
+  "recapPrivate": "The picture holds only percentages and days. No amounts, goal names or sadaqah.",
+  "recapNeedsIncome": "Record this month's income first to see its recap.",
+  "recapShare": "Share",
+  "shareFailed": "Sharing failed. Try again."
 }

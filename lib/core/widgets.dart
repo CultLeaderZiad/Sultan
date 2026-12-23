@@ -140,6 +140,27 @@ class Headline extends StatelessWidget {
   );
 }
 
+/// Keeps deleting one step away, so it never competes with the main action.
+class DeleteMenu extends StatelessWidget {
+  const DeleteMenu({super.key, required this.onDelete});
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) => PopupMenuButton<void>(
+    tooltip: context.l10n.options,
+    icon: Icon(Icons.more_vert, color: context.glaze.muted),
+    itemBuilder: (context) => [
+      PopupMenuItem(
+        onTap: onDelete,
+        child: Text(
+          context.l10n.delete,
+          style: context.text.bodyLarge!.copyWith(color: context.glaze.bole),
+        ),
+      ),
+    ],
+  );
+}
+
 /// Rows on one white tile, separated by hairlines.
 class TileGroup extends StatelessWidget {
   const TileGroup({super.key, required this.children});

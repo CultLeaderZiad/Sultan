@@ -86,11 +86,8 @@ class _GamiyaCard extends ConsumerWidget {
                   Expanded(
                     child: Text(gamiya.name, style: context.text.titleMedium),
                   ),
-                  IconButton(
-                    tooltip: l.delete,
-                    color: g.muted,
-                    icon: const Icon(Icons.delete_outline),
-                    onPressed: () async {
+                  DeleteMenu(
+                    onDelete: () async {
                       final ok = await confirm(
                         context,
                         title: '${l.delete}: ${gamiya.name}',
@@ -110,23 +107,37 @@ class _GamiyaCard extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      status.received ? l.collected : l.pot,
-                      style: context.text.bodySmall,
+                    KhatamRing(
+                      count: gamiya.members,
+                      done: status.paidRounds,
+                      marked: gamiya.myTurn,
+                      center: Column(
+                        children: [
+                          Text(
+                            status.received ? l.collected : l.pot,
+                            style: context.text.bodyMedium,
+                          ),
+                          Headline(
+                            status.pot,
+                            format: f,
+                            size: 30,
+                            color: g.ink,
+                            symbolColor: g.muted,
+                          ),
+                          Text(
+                            f.fullDate(status.payoutDate),
+                            style: context.text.bodyMedium,
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            l.yourTurn(gamiya.myTurn),
+                            style: context.text.titleSmall!.copyWith(
+                              color: g.cobalt,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                    Headline(
-                      status.pot,
-                      format: f,
-                      size: 28,
-                      color: g.ink,
-                      symbolColor: g.muted,
-                    ),
-                    Text(
-                      f.fullDate(status.payoutDate),
-                      style: context.text.bodyMedium,
-                    ),
-                    const SizedBox(height: 14),
-                    _Rounds(status),
                     const SizedBox(height: 10),
                     Text(
                       l.paidRounds(status.paidRounds, gamiya.members),
@@ -149,6 +160,7 @@ class _GamiyaCard extends ConsumerWidget {
                       children: [
                         if (next != null)
                           FilledButton.tonal(
+                            style: quietButton(context),
                             onPressed: () => _record(ref, EntryKind.setAside),
                             child: Text(l.payShare),
                           ),
@@ -166,32 +178,6 @@ class _GamiyaCard extends ConsumerWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// One star per round: filled when paid, ringed on your own turn.
-class _Rounds extends StatelessWidget {
-  const _Rounds(this.status);
-  final GamiyaStatus status;
-
-  @override
-  Widget build(BuildContext context) {
-    final g = context.glaze;
-    return ExcludeSemantics(
-      child: Wrap(
-        spacing: 4,
-        runSpacing: 4,
-        children: [
-          for (var r = 1; r <= status.gamiya.members; r++)
-            KhatamStar(
-              size: r == status.gamiya.myTurn ? 26 : 22,
-              color: r <= status.paidRounds ? g.turquoise : g.muted,
-              filled: r <= status.paidRounds,
-              ring: r == status.gamiya.myTurn ? g.cobalt : null,
-            ),
-        ],
-      ),
     );
   }
 }

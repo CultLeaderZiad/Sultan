@@ -14,6 +14,7 @@ import '../features/more/more_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/plan/plan_screen.dart';
 import '../features/reports/reports_screen.dart';
+import '../features/sadaqah/sadaqah_screen.dart';
 import '../features/transactions/transactions_screen.dart';
 import '../features/zakat/zakat_screen.dart';
 
@@ -38,6 +39,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: '/welcome', builder: (_, _) => const OnboardingScreen()),
       GoRoute(path: '/reports', builder: (_, _) => const ReportsScreen()),
+      GoRoute(path: '/sadaqah', builder: (_, _) => const SadaqahScreen()),
       GoRoute(path: '/learn', builder: (_, _) => const LearnScreen()),
       GoRoute(path: '/account', builder: (_, _) => const AccountScreen()),
       GoRoute(path: '/advisor', builder: (_, _) => const AdvisorScreen()),

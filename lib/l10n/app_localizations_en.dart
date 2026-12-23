@@ -713,11 +713,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncFailed => 'A change could not be backed up and was undone';
 
   @override
-  String get cloudOff => 'Not available in this version';
+  String get cloudOff => 'Not switched on yet';
 
   @override
   String get cloudOffHint =>
-      'This copy of the app was built without Firebase keys. Everything else works on your device.';
+      'This part needs a Sultan account and will work once accounts open. Everything else runs on your device.';
 
   @override
   String get signInFirst => 'Sign in first';
@@ -1035,4 +1035,142 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catGamiya => 'Gam\'iya';
+
+  @override
+  String get options => 'Options';
+
+  @override
+  String yourTurn(int turn) {
+    return 'Your turn: no. $turn';
+  }
+
+  @override
+  String get repeatEntry => 'Repeat a recent one';
+
+  @override
+  String get goalIdeas => 'Coming seasons';
+
+  @override
+  String get seasonRamadan => 'Ramadan';
+
+  @override
+  String get seasonFitr => 'Eid al-Fitr';
+
+  @override
+  String get seasonAdha => 'Eid al-Adha sacrifice';
+
+  @override
+  String get addToWealth => 'Do you own any of these?';
+
+  @override
+  String get whatIf => 'What if I buy something?';
+
+  @override
+  String get whatIfPrice => 'What does it cost?';
+
+  @override
+  String get whatIfLeft => 'Left for today';
+
+  @override
+  String get whatIfOver => 'Over today\'s limit by';
+
+  @override
+  String get whatIfStart =>
+      'Enter a price to see what it does to your day and month.';
+
+  @override
+  String get whatIfFits =>
+      'It fits today. The rest of the month stays the same.';
+
+  @override
+  String whatIfDaily(String after, String before) {
+    return 'From tomorrow you would have $after a day instead of $before.';
+  }
+
+  @override
+  String whatIfLastDay(String amount) {
+    return 'You would have $amount left on the last day of the month.';
+  }
+
+  @override
+  String whatIfShort(String amount) {
+    return 'This month\'s money won\'t cover it. You would be $amount short.';
+  }
+
+  @override
+  String whatIfGoal(String goal, int after, int before) {
+    return 'Put it in “$goal” and you reach $after% instead of $before%.';
+  }
+
+  @override
+  String get whatIfRecord => 'I bought it, record it';
+
+  @override
+  String get sadaqah => 'Sadaqah';
+
+  @override
+  String get sadaqahHint => 'What you gave, for your eyes only';
+
+  @override
+  String get sadaqahMonth => 'Given this month';
+
+  @override
+  String sadaqahYear(String amount) {
+    return 'Last 12 months: $amount';
+  }
+
+  @override
+  String get sadaqahAdd => 'Record sadaqah';
+
+  @override
+  String get sadaqahMonths => 'Last 12 months';
+
+  @override
+  String get sadaqahNote =>
+      'Zakat and purified income are not counted here, because they are not voluntary.';
+
+  @override
+  String get sadaqahEmpty => 'No sadaqah recorded yet';
+
+  @override
+  String get recap => 'Month recap';
+
+  @override
+  String get recapHint => 'A picture to share, with no amounts';
+
+  @override
+  String recapDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'of $count days within limit',
+      one: 'of 1 day within limit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recapSaved => 'Income set aside';
+
+  @override
+  String recapTop(String category) {
+    return 'Top spending: $category';
+  }
+
+  @override
+  String get recapGoal => 'Closest goal is at';
+
+  @override
+  String get recapPrivate =>
+      'The picture holds only percentages and days. No amounts, goal names or sadaqah.';
+
+  @override
+  String get recapNeedsIncome =>
+      'Record this month\'s income first to see its recap.';
+
+  @override
+  String get recapShare => 'Share';
+
+  @override
+  String get shareFailed => 'Sharing failed. Try again.';
 }

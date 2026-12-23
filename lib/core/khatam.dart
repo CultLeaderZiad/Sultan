@@ -89,17 +89,18 @@ class KhatamProgress extends StatelessWidget {
       curve: Curves.easeOutCubic,
       builder: (context, filled, _) => CustomPaint(
         size: Size.square(size),
-        painter: _FillPainter(filled, g.turquoise, g.ground, g.line),
+        painter: _FillPainter(filled, g.turquoiseInk, g.ground, g.line),
         child: SizedBox.square(
           dimension: size,
           child: Center(
             child: Text(
               '${(target * 100).floor()}%',
-              textScaler: TextScaler.noScaling,
+              textScaler: MediaQuery.textScalerOf(context)
+                  .clamp(maxScaleFactor: 1.3),
               style: context.text.titleSmall!.copyWith(
                 fontSize: size * .2,
                 // The label sits on the fill once it passes the middle.
-                color: target > .6 ? Glaze.light.surface : g.ink,
+                color: target > .6 ? g.surface : g.ink,
               ),
             ),
           ),
@@ -139,6 +140,99 @@ class _FillPainter extends CustomPainter {
   @override
   bool shouldRepaint(_FillPainter old) =>
       old.value != value || old.fill != fill || old.empty != empty;
+}
+
+/// Numbered stars around a circle: one per turn or month, filled when done.
+/// Runs in reading direction from the top.
+class KhatamRing extends StatelessWidget {
+  const KhatamRing({
+    super.key,
+    required this.count,
+    required this.done,
+    required this.marked,
+    required this.center,
+  });
+
+  final int count;
+  final int done;
+
+  /// The star to point out, counted from 1.
+  final int marked;
+  final Widget center;
+
+  static const _maxSize = 280.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = context.glaze;
+    final turn = Directionality.of(context) == TextDirection.rtl ? -1 : 1;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final size = math.min(box.maxWidth, _maxSize);
+        final radius = size / 2 - 24;
+        final star = math.min(44.0, 2 * math.pi * radius / count);
+        return Center(
+          child: SizedBox.square(
+            dimension: size,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                for (var i = 1; i <= count; i++)
+                  Transform.translate(
+                    offset: Offset.fromDirection(
+                      turn * (i - 1) * 2 * math.pi / count - math.pi / 2,
+                      radius,
+                    ),
+                    child: ExcludeSemantics(child: _star(context, g, i, star)),
+                  ),
+                SizedBox(
+                  width: size * .54,
+                  child: FittedBox(fit: BoxFit.scaleDown, child: center),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _star(BuildContext context, Glaze g, int i, double size) {
+    final filled = i <= done;
+    final isMarked = i == marked;
+    return SizedBox.square(
+      dimension: size,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          KhatamStar(
+            size: size,
+            color: isMarked
+                ? g.cobalt
+                : filled
+                ? g.turquoiseInk
+                : g.muted.withValues(alpha: .5),
+            filled: filled || isMarked,
+            ring: isMarked ? g.cobalt : null,
+          ),
+          // Smaller than this the numbers cannot be read.
+          if (size >= 26)
+            SizedBox(
+              width: size * (isMarked ? .36 : .46),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  '$i',
+                  style: context.text.labelMedium!.copyWith(
+                    color: filled || isMarked ? g.surface : g.muted,
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 /// Stars within stars, the centrepiece of a tiled wall.
