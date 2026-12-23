@@ -9,6 +9,7 @@ import '../../core/money.dart';
 import '../../core/widgets.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
+import 'recap.dart';
 
 class ReportsScreen extends ConsumerStatefulWidget {
   const ReportsScreen({super.key});
@@ -76,7 +77,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
           ),
           if (byCategory.isEmpty)
             EmptyState(title: l.noSpending)
-          else
+          else ...[
             TileGroup(
               children: [
                 Padding(
@@ -140,6 +141,13 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                 ),
               ],
             ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              onPressed: () => showRecap(context, _month),
+              icon: const Icon(Icons.ios_share),
+              label: Text(l.recap),
+            ),
+          ],
         ],
       ),
     );

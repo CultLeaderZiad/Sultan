@@ -14,6 +14,7 @@ import '../../core/widgets.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
 import '../prayer/prayer.dart';
+import '../reports/recap.dart';
 import '../zakat/zakat.dart';
 
 class MoreScreen extends ConsumerWidget {
@@ -56,48 +57,58 @@ class MoreScreen extends ConsumerWidget {
             ],
           ),
           SectionTitle(l.tools),
-          TileGroup(
-            children: [
-              link(
-                Icons.diamond_outlined,
-                l.investments,
-                l.investmentsHint,
-                () => context.push('/invest'),
+          _ToolGrid([
+            _Tool(
+              Icons.diamond_outlined,
+              l.investments,
+              l.investmentsHint,
+              () => context.push('/invest'),
+            ),
+            _Tool(
+              Icons.auto_awesome_outlined,
+              l.advisor,
+              l.advisorHint,
+              () => context.push('/advisor'),
+            ),
+            _Tool(
+              Icons.forum_outlined,
+              l.community,
+              l.communityHint,
+              () => context.push('/community'),
+            ),
+            _Tool(
+              Icons.bar_chart,
+              l.reports,
+              l.reportsHint,
+              () => context.push('/reports'),
+            ),
+            _Tool(
+              Icons.menu_book_outlined,
+              l.learn,
+              l.learnHint,
+              () => context.push('/learn'),
+            ),
+            _Tool(
+              Icons.favorite_outline,
+              l.sadaqah,
+              l.sadaqahHint,
+              () => context.push('/sadaqah'),
+            ),
+            _Tool(
+              Icons.auto_graph,
+              l.recap,
+              l.recapHint,
+              () => showRecap(context, ref.read(nowProvider)),
+            ),
+            Builder(
+              builder: (context) => _Tool(
+                Icons.ios_share,
+                l.exportCsv,
+                l.exportHint,
+                () => _export(context, ref),
               ),
-              link(
-                Icons.auto_awesome_outlined,
-                l.advisor,
-                l.advisorHint,
-                () => context.push('/advisor'),
-              ),
-              link(
-                Icons.forum_outlined,
-                l.community,
-                l.communityHint,
-                () => context.push('/community'),
-              ),
-              link(
-                Icons.bar_chart,
-                l.reports,
-                l.reportsHint,
-                () => context.push('/reports'),
-              ),
-              link(
-                Icons.menu_book_outlined,
-                l.learn,
-                l.learnHint,
-                () => context.push('/learn'),
-              ),
-              Builder(
-                builder: (context) => link(
-                  Icons.ios_share,
-                  l.exportCsv,
-                  l.exportHint,
-                  () => _export(context, ref),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ]),
           SectionTitle(l.settings),
           TileGroup(
             children: [
@@ -235,6 +246,60 @@ class MoreScreen extends ConsumerWidget {
       if (context.mounted) notify(context, l.exportFailed);
     }
   }
+}
+
+/// The tools two by two, each pair as tall as its longer text.
+class _ToolGrid extends StatelessWidget {
+  const _ToolGrid(this.tools);
+  final List<Widget> tools;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    spacing: 10,
+    children: [
+      for (var i = 0; i < tools.length; i += 2)
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 10,
+            children: [
+              for (final tool in tools.skip(i).take(2)) Expanded(child: tool),
+            ],
+          ),
+        ),
+    ],
+  );
+}
+
+class _Tool extends StatelessWidget {
+  const _Tool(this.icon, this.title, this.hint, this.onTap);
+  final IconData icon;
+  final String title;
+  final String hint;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: context.glaze.surface,
+    borderRadius: BorderRadius.circular(14),
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            StarIcon(icon, color: context.glaze.turquoiseInk),
+            const SizedBox(height: 10),
+            Text(title, style: context.text.titleSmall),
+            const SizedBox(height: 2),
+            Text(hint, style: context.text.bodySmall),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 /// Starts with a byte order mark so that Excel reads the Arabic correctly.

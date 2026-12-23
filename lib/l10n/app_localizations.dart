@@ -1304,13 +1304,13 @@ abstract class AppLocalizations {
   /// No description provided for @cloudOff.
   ///
   /// In en, this message translates to:
-  /// **'Not available in this version'**
+  /// **'Not switched on yet'**
   String get cloudOff;
 
   /// No description provided for @cloudOffHint.
   ///
   /// In en, this message translates to:
-  /// **'This copy of the app was built without Firebase keys. Everything else works on your device.'**
+  /// **'This part needs a Sultan account and will work once accounts open. Everything else runs on your device.'**
   String get cloudOffHint;
 
   /// No description provided for @signInFirst.
@@ -1894,6 +1894,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gam\'iya'**
   String get catGamiya;
+
+  /// No description provided for @options.
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get options;
+
+  /// No description provided for @yourTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn: no. {turn}'**
+  String yourTurn(int turn);
+
+  /// No description provided for @repeatEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat a recent one'**
+  String get repeatEntry;
+
+  /// No description provided for @goalIdeas.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming seasons'**
+  String get goalIdeas;
+
+  /// No description provided for @seasonRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan'**
+  String get seasonRamadan;
+
+  /// No description provided for @seasonFitr.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Fitr'**
+  String get seasonFitr;
+
+  /// No description provided for @seasonAdha.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Adha sacrifice'**
+  String get seasonAdha;
+
+  /// No description provided for @addToWealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you own any of these?'**
+  String get addToWealth;
+
+  /// No description provided for @whatIf.
+  ///
+  /// In en, this message translates to:
+  /// **'What if I buy something?'**
+  String get whatIf;
+
+  /// No description provided for @whatIfPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'What does it cost?'**
+  String get whatIfPrice;
+
+  /// No description provided for @whatIfLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left for today'**
+  String get whatIfLeft;
+
+  /// No description provided for @whatIfOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over today\'s limit by'**
+  String get whatIfOver;
+
+  /// No description provided for @whatIfStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price to see what it does to your day and month.'**
+  String get whatIfStart;
+
+  /// No description provided for @whatIfFits.
+  ///
+  /// In en, this message translates to:
+  /// **'It fits today. The rest of the month stays the same.'**
+  String get whatIfFits;
+
+  /// No description provided for @whatIfDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'From tomorrow you would have {after} a day instead of {before}.'**
+  String whatIfDaily(String after, String before);
+
+  /// No description provided for @whatIfLastDay.
+  ///
+  /// In en, this message translates to:
+  /// **'You would have {amount} left on the last day of the month.'**
+  String whatIfLastDay(String amount);
+
+  /// No description provided for @whatIfShort.
+  ///
+  /// In en, this message translates to:
+  /// **'This month\'s money won\'t cover it. You would be {amount} short.'**
+  String whatIfShort(String amount);
+
+  /// No description provided for @whatIfGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Put it in “{goal}” and you reach {after}% instead of {before}%.'**
+  String whatIfGoal(String goal, int after, int before);
+
+  /// No description provided for @whatIfRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'I bought it, record it'**
+  String get whatIfRecord;
+
+  /// No description provided for @sadaqah.
+  ///
+  /// In en, this message translates to:
+  /// **'Sadaqah'**
+  String get sadaqah;
+
+  /// No description provided for @sadaqahHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What you gave, for your eyes only'**
+  String get sadaqahHint;
+
+  /// No description provided for @sadaqahMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Given this month'**
+  String get sadaqahMonth;
+
+  /// No description provided for @sadaqahYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 12 months: {amount}'**
+  String sadaqahYear(String amount);
+
+  /// No description provided for @sadaqahAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Record sadaqah'**
+  String get sadaqahAdd;
+
+  /// No description provided for @sadaqahMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 12 months'**
+  String get sadaqahMonths;
+
+  /// No description provided for @sadaqahNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat and purified income are not counted here, because they are not voluntary.'**
+  String get sadaqahNote;
+
+  /// No description provided for @sadaqahEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No sadaqah recorded yet'**
+  String get sadaqahEmpty;
+
+  /// No description provided for @recap.
+  ///
+  /// In en, this message translates to:
+  /// **'Month recap'**
+  String get recap;
+
+  /// No description provided for @recapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A picture to share, with no amounts'**
+  String get recapHint;
+
+  /// No description provided for @recapDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{of 1 day within limit} other{of {count} days within limit}}'**
+  String recapDays(int count);
+
+  /// No description provided for @recapSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Income set aside'**
+  String get recapSaved;
+
+  /// No description provided for @recapTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Top spending: {category}'**
+  String recapTop(String category);
+
+  /// No description provided for @recapGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Closest goal is at'**
+  String get recapGoal;
+
+  /// No description provided for @recapPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'The picture holds only percentages and days. No amounts, goal names or sadaqah.'**
+  String get recapPrivate;
+
+  /// No description provided for @recapNeedsIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Record this month\'s income first to see its recap.'**
+  String get recapNeedsIncome;
+
+  /// No description provided for @recapShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get recapShare;
+
+  /// No description provided for @shareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing failed. Try again.'**
+  String get shareFailed;
 }
 
 class _AppLocalizationsDelegate

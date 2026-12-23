@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -55,58 +56,64 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     return Scaffold(
       backgroundColor: g.surface,
       body: ListView(
-        padding: EdgeInsets.zero,
+        padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
         children: [
-          ColoredBox(
-            color: g.panel,
-            child: CustomPaint(
-              painter: KhatamLattice(
-                color: Colors.white.withValues(alpha: .13),
-                cell: 72,
-              ),
-              child: SafeArea(
-                bottom: false,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 12, 24, 28),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Align(
-                        alignment: AlignmentDirectional.centerEnd,
-                        child: TextButton(
-                          style: TextButton.styleFrom(
-                            foregroundColor: Glaze.onPanel,
+          // The clock and battery sit on the panel, so they have to be light.
+          AnnotatedRegion<SystemUiOverlayStyle>(
+            value: SystemUiOverlayStyle.light,
+            child: ColoredBox(
+              color: g.panel,
+              child: CustomPaint(
+                painter: KhatamLattice(
+                  color: Colors.white.withValues(alpha: .13),
+                  cell: 72,
+                ),
+                child: SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 12, 24, 28),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Align(
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: TextButton(
+                            style: TextButton.styleFrom(
+                              foregroundColor: Glaze.onPanel,
+                            ),
+                            onPressed: () => notifier.change(
+                              settings.copyWith(arabic: !settings.arabic),
+                            ),
+                            child: Text(
+                              settings.arabic ? 'English' : 'العربية',
+                            ),
                           ),
-                          onPressed: () => notifier.change(
-                            settings.copyWith(arabic: !settings.arabic),
+                        ),
+                        const SizedBox(height: 8),
+                        const Center(
+                          child: CustomPaint(
+                            size: Size.square(168),
+                            painter: KhatamRosette(),
                           ),
-                          child: Text(settings.arabic ? 'English' : 'العربية'),
                         ),
-                      ),
-                      const SizedBox(height: 8),
-                      const Center(
-                        child: CustomPaint(
-                          size: Size.square(168),
-                          painter: KhatamRosette(),
+                        const SizedBox(height: 20),
+                        Text(
+                          l.welcomeTitle,
+                          style: context.text.displayLarge!.copyWith(
+                            color: Glaze.onPanel,
+                            fontSize: 38,
+                            height: 1.3,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 20),
-                      Text(
-                        l.welcomeTitle,
-                        style: context.text.displayLarge!.copyWith(
-                          color: Glaze.onPanel,
-                          fontSize: 38,
-                          height: 1.3,
+                        const SizedBox(height: 12),
+                        Text(
+                          l.welcomeBody,
+                          style: context.text.bodyLarge!.copyWith(
+                            color: Glaze.onPanelMuted,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        l.welcomeBody,
-                        style: context.text.bodyLarge!.copyWith(
-                          color: Glaze.onPanelMuted,
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),

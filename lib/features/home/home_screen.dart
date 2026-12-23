@@ -13,7 +13,9 @@ import '../prayer/prayer.dart';
 import '../transactions/entry_sheet.dart';
 import '../transactions/entry_tile.dart';
 import 'attention.dart';
+import 'day_star.dart';
 import 'month_frieze.dart';
+import 'what_if.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -39,50 +41,47 @@ class HomeScreen extends ConsumerWidget {
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
-      child: ListView(
-        padding: EdgeInsets.zero,
-        children: [
-          const _TodayPanel(),
-          Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 600),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const _MonthTotals(),
-                    if (attention.isNotEmpty) ...[
-                      SectionTitle(l.comingUp),
-                      TileGroup(
-                        children: [
-                          for (final item in attention) AttentionTile(item),
-                        ],
+      child: Scaffold(
+        bottomNavigationBar: const _AddBar(),
+        body: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const _TodayPanel(),
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 600),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (attention.isNotEmpty) _AttentionList(attention),
+                      const _MonthTotals(),
+                      SectionTitle(
+                        l.recentEntries,
+                        action: recent.isEmpty
+                            ? null
+                            : TextButton(
+                                onPressed: () => context.go('/entries'),
+                                child: Text(l.seeAll),
+                              ),
                       ),
+                      if (entries.hasValue && recent.isEmpty)
+                        EmptyState(title: l.noEntries, hint: l.noEntriesHint)
+                      else
+                        TileGroup(
+                          children: [
+                            for (final e in recent)
+                              EntryTile(e, showDate: true),
+                          ],
+                        ),
                     ],
-                    SectionTitle(
-                      l.recentEntries,
-                      action: recent.isEmpty
-                          ? null
-                          : TextButton(
-                              onPressed: () => context.go('/entries'),
-                              child: Text(l.seeAll),
-                            ),
-                    ),
-                    if (entries.hasValue && recent.isEmpty)
-                      EmptyState(title: l.noEntries, hint: l.noEntriesHint)
-                    else
-                      TileGroup(
-                        children: [
-                          for (final e in recent) EntryTile(e, showDate: true),
-                        ],
-                      ),
-                  ],
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -98,6 +97,8 @@ class _TodayPanel extends ConsumerWidget {
     final now = ref.watch(nowProvider);
     final name = ref.watch(settingsProvider.select((s) => s.name));
     final a = ref.watch(allowanceProvider);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final loaded = ref.watch(entriesProvider.select((e) => e.hasValue));
     final (next, at) = nextPrayer(
       ref.watch(settingsProvider.select((s) => s.city)),
       now,
@@ -118,9 +119,6 @@ class _TodayPanel extends ConsumerWidget {
         : (l.safeToday, a.leftToday);
     final bad = a.monthRemaining.isNegative || a.leftToday.isNegative;
 
-    // Income first: without it there is nothing to work a daily figure from.
-    final lead = a.hasIncome ? EntryKind.expense : EntryKind.income;
-
     return ColoredBox(
       color: context.glaze.panel,
       child: CustomPaint(
@@ -135,11 +133,37 @@ class _TodayPanel extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      name.isEmpty ? l.appName : l.hello(name),
-                      style: context.text.titleLarge!.copyWith(
-                        color: Glaze.onPanel,
-                      ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            name.isEmpty ? l.appName : l.hello(name),
+                            style: context.text.titleLarge!.copyWith(
+                              color: Glaze.onPanel,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          color: Glaze.onPanel,
+                          tooltip: dark ? l.themeLight : l.themeDark,
+                          icon: Icon(
+                            dark
+                                ? Icons.light_mode_outlined
+                                : Icons.dark_mode_outlined,
+                          ),
+                          onPressed: () => ref
+                              .read(settingsProvider.notifier)
+                              .change(
+                                ref
+                                    .read(settingsProvider)
+                                    .copyWith(
+                                      theme: dark
+                                          ? ThemeChoice.light
+                                          : ThemeChoice.dark,
+                                    ),
+                              ),
+                        ),
+                      ],
                     ),
                     Wrap(
                       alignment: WrapAlignment.spaceBetween,
@@ -149,25 +173,37 @@ class _TodayPanel extends ConsumerWidget {
                         Text(prayer, style: muted),
                       ],
                     ),
-                    const SizedBox(height: 28),
-                    if (!a.hasIncome) ...[
+                    const SizedBox(height: 20),
+                    if (!loaded)
+                      const SizedBox(height: 256)
+                    else if (!a.hasIncome)
                       Text(
                         l.noIncomeYet,
                         style: context.text.titleLarge!.copyWith(
                           color: Glaze.onPanel,
                         ),
-                      ),
-                    ] else ...[
+                      )
+                    else ...[
                       Text(
                         label,
-                        style: context.text.bodyLarge!.copyWith(
+                        textAlign: TextAlign.center,
+                        style: context.text.titleMedium!.copyWith(
                           color: bad ? Glaze.panelBole : Glaze.onPanel,
                         ),
                       ),
+                      const SizedBox(height: 12),
                       // Whole units only: nobody plans a day's spending to the piastre.
-                      Headline(value.wholeUnits, format: f, size: 64),
-                      const SizedBox(height: 4),
+                      Center(
+                        child: DayStar(
+                          amount: value.wholeUnits,
+                          format: f,
+                          left: a.leftToday.ratioOf(a.perDay),
+                          over: bad,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
                       Wrap(
+                        alignment: WrapAlignment.center,
                         spacing: 16,
                         children: [
                           Text(
@@ -177,38 +213,21 @@ class _TodayPanel extends ConsumerWidget {
                           Text(l.daysLeftInMonth(a.daysLeft), style: muted),
                         ],
                       ),
-                      const SizedBox(height: 24),
-                      const MonthFrieze(),
-                    ],
-                    const SizedBox(height: 20),
-                    Row(
-                      children: [
-                        for (final (label, kind) in [
-                          (l.addExpense, EntryKind.expense),
-                          (l.addIncome, EntryKind.income),
-                        ])
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsetsDirectional.only(
-                                end: kind == EntryKind.expense ? 10 : 0,
-                              ),
-                              child: FilledButton(
-                                style: FilledButton.styleFrom(
-                                  backgroundColor: kind == lead
-                                      ? Glaze.onPanel
-                                      : Colors.white.withValues(alpha: .16),
-                                  foregroundColor: kind == lead
-                                      ? Glaze.light.panel
-                                      : Glaze.onPanel,
-                                ),
-                                onPressed: () =>
-                                    showEntrySheet(context, kind: kind),
-                                child: Text(label, textAlign: TextAlign.center),
-                              ),
+                      const SizedBox(height: 14),
+                      Center(
+                        child: OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: Glaze.onPanel,
+                            side: BorderSide(
+                              color: Colors.white.withValues(alpha: .5),
                             ),
                           ),
-                      ],
-                    ),
+                          onPressed: () => showWhatIf(context),
+                          icon: const Icon(Icons.shopping_bag_outlined),
+                          label: Text(l.whatIf),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -216,6 +235,102 @@ class _TodayPanel extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Adding an entry is the most frequent task, so it stays in reach of the
+/// thumb however far the page is scrolled.
+class _AddBar extends ConsumerWidget {
+  const _AddBar();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final g = context.glaze;
+    // Income first: without it there is nothing to work a daily figure from.
+    // Until entries load, assume there is some, so the buttons do not swap.
+    final loaded = ref.watch(entriesProvider.select((e) => e.hasValue));
+    final hasIncome =
+        !loaded || ref.watch(allowanceProvider.select((a) => a.hasIncome));
+
+    Widget button(String label, EntryKind kind, {required bool lead}) {
+      void open() => showEntrySheet(context, kind: kind);
+      final text = Text(label, textAlign: TextAlign.center);
+      return Expanded(
+        flex: lead ? 3 : 2,
+        child: lead
+            ? FilledButton.icon(
+                onPressed: open,
+                icon: const Icon(Icons.add),
+                label: text,
+              )
+            : OutlinedButton(onPressed: open, child: text),
+      );
+    }
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: g.surface,
+        border: Border(top: BorderSide(color: g.line)),
+      ),
+      child: Center(
+        heightFactor: 1,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 600),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+            child: Row(
+              children: [
+                button(l.addExpense, EntryKind.expense, lead: hasIncome),
+                const SizedBox(width: 10),
+                button(l.addIncome, EntryKind.income, lead: !hasIncome),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The most urgent items first; the rest open on request.
+class _AttentionList extends StatefulWidget {
+  const _AttentionList(this.items);
+  final List<Attention> items;
+
+  @override
+  State<_AttentionList> createState() => _AttentionListState();
+}
+
+class _AttentionListState extends State<_AttentionList> {
+  static const _short = 3;
+  bool _all = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final folded = !_all && widget.items.length > _short;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionTitle(
+          l.comingUp,
+          action: folded
+              ? TextButton(
+                  onPressed: () => setState(() => _all = true),
+                  child: Text('${l.seeAll} (${widget.items.length})'),
+                )
+              : null,
+        ),
+        TileGroup(
+          children: [
+            for (final item
+                in folded ? widget.items.take(_short) : widget.items)
+              AttentionTile(item),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -229,39 +344,48 @@ class _MonthTotals extends ConsumerWidget {
     final f = ref.watch(formatProvider);
     final now = ref.watch(nowProvider);
     final ledger = ref.watch(ledgerProvider);
-    return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: TileGroup(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              children: [
-                for (final (label, kind) in [
-                  (l.income, EntryKind.income),
-                  (l.spending, EntryKind.expense),
-                  (l.setAside, EntryKind.setAside),
-                ])
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(label, style: context.text.bodySmall),
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            f.number(ledger.totalFor(kind, now)),
-                            style: context.text.titleMedium,
+    final hasIncome = ref.watch(allowanceProvider.select((a) => a.hasIncome));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionTitle(f.month(now)),
+        TileGroup(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  for (final (label, kind) in [
+                    (l.income, EntryKind.income),
+                    (l.spending, EntryKind.expense),
+                    (l.setAside, EntryKind.setAside),
+                  ])
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(label, style: context.text.bodySmall),
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              f.number(ledger.totalFor(kind, now)),
+                              style: context.text.titleMedium,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
+            if (hasIncome)
+              const Padding(
+                padding: EdgeInsets.fromLTRB(12, 16, 12, 16),
+                child: MonthFrieze(),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }

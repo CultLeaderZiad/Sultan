@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Colours taken from Iznik tiles, the ceramics of the Ottoman sultans: cobalt
-/// and turquoise under a white glaze, with a sparing touch of bole red.
+/// Colours taken from Iznik tiles, the ceramics of the Ottoman sultans: cobalt,
+/// turquoise and a sparing touch of bole red. They are greyed, on soft grey and
+/// charcoal rather than white and navy, so the app is easy on the eyes.
 @immutable
 class Glaze extends ThemeExtension<Glaze> {
   const Glaze({
@@ -15,6 +16,8 @@ class Glaze extends ThemeExtension<Glaze> {
     required this.turquoiseInk,
     required this.bole,
     required this.panel,
+    required this.button,
+    required this.onButton,
   });
 
   final Color ground;
@@ -34,36 +37,45 @@ class Glaze extends ThemeExtension<Glaze> {
   /// Background of the tiled header, the same family in both modes.
   final Color panel;
 
+  /// Filled buttons and selected controls. Quieter than [cobalt], which is
+  /// tuned for text, because these cover far more of the screen.
+  final Color button;
+  final Color onButton;
+
   // On the panel, in both modes.
-  static const onPanel = Color(0xFFFFFFFF);
-  static const onPanelMuted = Color(0xFFCBD6FF);
-  static const panelTurquoise = Color(0xFF6FE3DC);
-  static const panelBole = Color(0xFFFF9B80);
+  static const onPanel = Color(0xFFEEF0F4);
+  static const onPanelMuted = Color(0xFFC2C8D6);
+  static const panelTurquoise = Color(0xFF8CC9C2);
+  static const panelBole = Color(0xFFEFB5A3);
 
   static const light = Glaze(
-    ground: Color(0xFFF1F5FB),
-    surface: Color(0xFFFFFFFF),
-    ink: Color(0xFF14204A),
-    muted: Color(0xFF566184),
-    line: Color(0xFFDAE2F0),
-    cobalt: Color(0xFF2447B5),
-    turquoise: Color(0xFF0E9AA0),
-    turquoiseInk: Color(0xFF08727A),
-    bole: Color(0xFFBF3519),
-    panel: Color(0xFF2040A6),
+    ground: Color(0xFFE3E5E9),
+    surface: Color(0xFFF1F2F4),
+    ink: Color(0xFF262B38),
+    muted: Color(0xFF565C6A),
+    line: Color(0xFFCDD1D8),
+    cobalt: Color(0xFF3B5287),
+    turquoise: Color(0xFF3C8582),
+    turquoiseInk: Color(0xFF2B6765),
+    bole: Color(0xFFA2472F),
+    panel: Color(0xFF3A4A70),
+    button: Color(0xFF43598C),
+    onButton: Color(0xFFF1F2F4),
   );
 
   static const dark = Glaze(
-    ground: Color(0xFF0B1230),
-    surface: Color(0xFF141E42),
-    ink: Color(0xFFEDF1FF),
-    muted: Color(0xFFA3AED3),
-    line: Color(0xFF29356A),
-    cobalt: Color(0xFF5B7BEA),
-    turquoise: Color(0xFF17A3A6),
-    turquoiseInk: Color(0xFF5FD6D2),
-    bole: Color(0xFFFF8A6E),
-    panel: Color(0xFF1B3488),
+    ground: Color(0xFF16181C),
+    surface: Color(0xFF212429),
+    ink: Color(0xFFDFE1E6),
+    muted: Color(0xFFA0A5AF),
+    line: Color(0xFF383C44),
+    cobalt: Color(0xFFA3B3D6),
+    turquoise: Color(0xFF559C97),
+    turquoiseInk: Color(0xFF8FC4BE),
+    bole: Color(0xFFDE9A84),
+    panel: Color(0xFF292E3A),
+    button: Color(0xFF46526F),
+    onButton: Color(0xFFE6E8ED),
   );
 
   @override
@@ -78,9 +90,17 @@ extension ThemeX on BuildContext {
   TextTheme get text => Theme.of(this).textTheme;
 }
 
+/// For [FilledButton.tonal], which would otherwise take the main button's fill.
+ButtonStyle quietButton(BuildContext context) {
+  final colors = Theme.of(context).colorScheme;
+  return FilledButton.styleFrom(
+    backgroundColor: colors.secondaryContainer,
+    foregroundColor: colors.onSecondaryContainer,
+  );
+}
+
 ThemeData buildTheme(Brightness brightness) {
   final g = brightness == Brightness.light ? Glaze.light : Glaze.dark;
-  final onCobalt = brightness == Brightness.light ? Colors.white : g.ground;
 
   TextStyle display(double size, double weight, {double height = 1.3}) =>
       TextStyle(
@@ -131,7 +151,7 @@ ThemeData buildTheme(Brightness brightness) {
     colorScheme: ColorScheme(
       brightness: brightness,
       primary: g.cobalt,
-      onPrimary: onCobalt,
+      onPrimary: g.surface,
       secondary: g.turquoiseInk,
       onSecondary: g.surface,
       secondaryContainer: Color.alphaBlend(
@@ -167,6 +187,8 @@ ThemeData buildTheme(Brightness brightness) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
+        backgroundColor: g.button,
+        foregroundColor: g.onButton,
         minimumSize: const Size(64, 50),
         shape: const RoundedRectangleBorder(borderRadius: radius),
         textStyle: text.labelLarge,
@@ -187,8 +209,8 @@ ThemeData buildTheme(Brightness brightness) {
       ),
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: g.cobalt,
-      foregroundColor: onCobalt,
+      backgroundColor: g.button,
+      foregroundColor: g.onButton,
       elevation: 2,
       extendedTextStyle: text.labelLarge,
       shape: const RoundedRectangleBorder(
@@ -225,20 +247,20 @@ ThemeData buildTheme(Brightness brightness) {
         side: WidgetStatePropertyAll(BorderSide(color: g.line)),
         textStyle: WidgetStatePropertyAll(text.labelLarge),
         backgroundColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? g.cobalt : g.surface,
+          (s) => s.contains(WidgetState.selected) ? g.button : g.surface,
         ),
         foregroundColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? onCobalt : g.ink,
+          (s) => s.contains(WidgetState.selected) ? g.onButton : g.ink,
         ),
       ),
     ),
     chipTheme: ChipThemeData(
       backgroundColor: g.surface,
-      selectedColor: g.cobalt,
+      selectedColor: g.button,
       side: BorderSide(color: g.line),
       showCheckmark: false,
       labelStyle: text.labelMedium,
-      secondaryLabelStyle: text.labelMedium!.copyWith(color: onCobalt),
+      secondaryLabelStyle: text.labelMedium!.copyWith(color: g.onButton),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(10)),
       ),

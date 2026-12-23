@@ -130,6 +130,7 @@ void main() {
           Icons.auto_awesome_outlined,
           Icons.forum_outlined,
           Icons.bar_chart,
+          Icons.favorite_outline,
           Icons.menu_book_outlined,
         ]) {
           await tester.ensureVisible(find.byIcon(icon));

@@ -24,6 +24,9 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
   /// Bumped to rebuild the form's text fields after values change elsewhere.
   var _formVersion = 0;
 
+  /// Kinds of wealth on show. The rest wait as chips under the form.
+  final _shown = <String>{};
+
   @override
   void initState() {
     super.initState();
@@ -136,6 +139,73 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
           ),
         );
 
+    final wealth = [
+      (
+        l.cash,
+        true,
+        money(
+          l.cash,
+          assets.cash,
+          (v) => notifier.change(assets.copyWith(cash: v)),
+        ),
+      ),
+      for (final karat in const [24, 21, 18])
+        (
+          l.goldKarat(karat),
+          (assets.goldGrams[karat] ?? 0) > 0,
+          grams(
+            l.goldKarat(karat),
+            assets.goldGrams[karat] ?? 0,
+            (v) => notifier.change(
+              assets.copyWith(goldGrams: {...assets.goldGrams, karat: v}),
+            ),
+          ),
+        ),
+      (
+        l.silver,
+        assets.silverGrams > 0,
+        grams(
+          l.silver,
+          assets.silverGrams,
+          (v) => notifier.change(assets.copyWith(silverGrams: v)),
+        ),
+      ),
+      (
+        l.tradeGoods,
+        assets.tradeGoods.isPositive,
+        money(
+          l.tradeGoods,
+          assets.tradeGoods,
+          (v) => notifier.change(assets.copyWith(tradeGoods: v)),
+        ),
+      ),
+      (
+        l.owedToMe,
+        assets.owedToMe.isPositive,
+        money(
+          l.owedToMe,
+          assets.owedToMe,
+          (v) => notifier.change(assets.copyWith(owedToMe: v)),
+          helper: l.owedHint,
+        ),
+      ),
+      (
+        l.debtsDue,
+        assets.debtsDue.isPositive,
+        money(
+          l.debtsDue,
+          assets.debtsDue,
+          (v) => notifier.change(assets.copyWith(debtsDue: v)),
+        ),
+      ),
+    ];
+    // Once shown a field stays, so clearing it does not pull it away.
+    _shown.addAll([
+      for (final (label, filled, _) in wealth)
+        if (filled) label,
+    ]);
+    _shown.retainAll([for (final (label, _, _) in wealth) label]);
+
     return Scaffold(
       appBar: AppBar(title: Text(l.navZakat)),
       body: PageBody(
@@ -154,17 +224,26 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     if (hawl != null) ...[
-                      ExcludeSemantics(child: _HawlFrieze(hawl.monthsDone)),
-                      const SizedBox(height: 10),
-                      Text(
-                        l.hawlLeft(hawl.daysLeft),
-                        style: context.text.bodyLarge,
+                      KhatamRing(
+                        count: 12,
+                        done: hawl.monthsDone,
+                        marked: hawl.monthsDone + 1,
+                        center: SizedBox(
+                          width: 140,
+                          child: Text(
+                            l.hawlLeft(hawl.daysLeft),
+                            textAlign: TextAlign.center,
+                            style: context.text.titleMedium,
+                          ),
+                        ),
                       ),
+                      const SizedBox(height: 10),
                       Text(
                         l.zakatDueOn(
                           '${f.hijri(hawl.dueDate)} (${f.fullDate(hawl.dueDate)})',
                         ),
-                        style: context.text.bodySmall,
+                        textAlign: TextAlign.center,
+                        style: context.text.bodyMedium,
                       ),
                       const SizedBox(height: 16),
                     ],
@@ -195,49 +274,35 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (final field in [
-                      money(
-                        l.cash,
-                        assets.cash,
-                        (v) => notifier.change(assets.copyWith(cash: v)),
-                      ),
-                      for (final karat in const [24, 21, 18])
-                        grams(
-                          l.goldKarat(karat),
-                          assets.goldGrams[karat] ?? 0,
-                          (v) => notifier.change(
-                            assets.copyWith(
-                              goldGrams: {...assets.goldGrams, karat: v},
-                            ),
-                          ),
+                    for (final (label, _, field) in wealth)
+                      if (_shown.contains(label))
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 6),
+                          child: field,
                         ),
-                      grams(
-                        l.silver,
-                        assets.silverGrams,
-                        (v) => notifier.change(assets.copyWith(silverGrams: v)),
+                    if (_shown.length < wealth.length) ...[
+                      const SizedBox(height: 10),
+                      Text(l.addToWealth, style: context.text.titleSmall),
+                      const SizedBox(height: 4),
+                      Wrap(
+                        spacing: 8,
+                        children: [
+                          for (final (label, _, _) in wealth)
+                            if (!_shown.contains(label))
+                              ActionChip(
+                                avatar: Icon(
+                                  Icons.add,
+                                  color: context.glaze.turquoiseInk,
+                                ),
+                                label: Text(label),
+                                onPressed: () =>
+                                    setState(() => _shown.add(label)),
+                              ),
+                        ],
                       ),
-                      money(
-                        l.tradeGoods,
-                        assets.tradeGoods,
-                        (v) => notifier.change(assets.copyWith(tradeGoods: v)),
-                      ),
-                      money(
-                        l.owedToMe,
-                        assets.owedToMe,
-                        (v) => notifier.change(assets.copyWith(owedToMe: v)),
-                        helper: l.owedHint,
-                      ),
-                      money(
-                        l.debtsDue,
-                        assets.debtsDue,
-                        (v) => notifier.change(assets.copyWith(debtsDue: v)),
-                      ),
-                    ])
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 6),
-                        child: field,
-                      ),
+                    ],
                   ],
                 ),
               ),
@@ -382,38 +447,20 @@ class _ResultPanel extends ConsumerWidget {
                 if (r.reachesNisab) ...[
                   const SizedBox(height: 16),
                   FilledButton(
-                    style: FilledButton.styleFrom(
-                      backgroundColor: Glaze.onPanel,
-                      foregroundColor: Glaze.light.panel,
-                    ),
+                    // A pale button stands out on the light mode panel; on
+                    // charcoal it would glare.
+                    style: Theme.of(context).brightness == Brightness.light
+                        ? FilledButton.styleFrom(
+                            backgroundColor: Glaze.onPanel,
+                            foregroundColor: Glaze.light.panel,
+                          )
+                        : null,
                     onPressed: () => onRecord(r.due),
                     child: Text(l.recordZakat),
                   ),
                 ],
               ],
             ),
-    );
-  }
-}
-
-/// Twelve stars, one per lunar month of the hawl.
-class _HawlFrieze extends StatelessWidget {
-  const _HawlFrieze(this.done);
-  final int done;
-
-  @override
-  Widget build(BuildContext context) {
-    final g = context.glaze;
-    return Wrap(
-      children: [
-        for (var m = 0; m < 12; m++)
-          KhatamStar(
-            size: 24,
-            color: m < done ? g.turquoise : g.muted,
-            filled: m < done,
-            ring: m == done ? g.cobalt : null,
-          ),
-      ],
     );
   }
 }
